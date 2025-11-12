@@ -1,0 +1,5 @@
+model\GRASP.class
+main\Main.class
+service\ProdutoService.class
+controller\ProdutoController.class
+model\Produto.class
