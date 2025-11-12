@@ -1,24 +1,28 @@
 //GRASP Creator:
+// O padrão Creator é aplicado no sistema quando a classe ProdutoService cria instâncias de Produto.
+package model;
 
-package service;
+// A classe Produto representa o objeto criado — ela define os atributos e comportamentos do produto,
+public class Produto {
+    private String nome;
+    private double preco;
 
-import java.util.ArrayList;
-import java.util.List;
-import model.Produto;
-
-public class ProdutoService {
-
-    private List<Produto> produtos = new ArrayList<>();
-    
-// A classe ProdutoService cria instâncias de Produto porque ela gerencia e mantém uma coleção deles.
-    public Produto criarProduto(String nome, double preco) {
-        Produto p = new Produto(nome, preco);
-        produtos.add(p);
-        return p;
+    public Produto(String nome, double preco) {
+        this.nome = nome;
+        this.preco = preco;
     }
 
-    public List<Produto> listar() {
-        return produtos;
+    public String getNome() {
+        return nome;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    @Override
+    public String toString() {
+        return nome + " - R$ " + preco;
     }
 }
-// Assim, aplica-se o princípio Creator, que indica que quem usa ou agrega objetos deve criá-los.
+// Enquanto ProdutoService é responsável por instanciá-lo, seguindo o princípio Creator.
